@@ -7,6 +7,8 @@ import asyncio
 from dotenv import load_dotenv
 import pytz
 
+__version__ = "1.0.0"
+
 # Load environment variables from .env file
 load_dotenv()
 

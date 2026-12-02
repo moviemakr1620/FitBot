@@ -30,16 +30,16 @@ This Discord bot helps groups set shared workout goals, track progress, claim re
 - (Optional) If using a backup, copy workout_data.json into the directory; otherwise, it will be auto-generated on first run.
 
 ### 4. Build and Run
-- Using Docker Compose:
-  `docker-compose up -d --build`
-- Logs: `docker-compose logs -f`
-- Stop: `docker-compose down`
+- Using Docker Compose (pulls `ghcr.io/moviemakr1620/fitbot:latest`, or builds locally with `--build`):
+  `docker compose pull && docker compose up -d`
+- Logs: `docker compose logs -f`
+- Stop: `docker compose down`
 
 ### 5. Updating the Bot
-- Pull updates from GitHub:
-  `git pull`
-- Rebuild and redeploy:
-  `docker-compose up -d --build`
+- Prefer pulling the published image:
+  `docker compose pull && docker compose up -d`
+- Or pull the git repo and rebuild:
+  `git pull && docker compose up -d --build`
 - Check logs for errors.
 
 ## User Guide

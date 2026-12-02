@@ -1,9 +1,11 @@
 version: '3.8'
 
+# Pull the published image (Portainer / Dockhand). To build from this folder
+# instead, run: docker compose up -d --build
 services:
   workout-bot:
+    image: ghcr.io/moviemakr1620/fitbot:latest
     build: .
-    image: workout-bot
     container_name: workout-bot
     restart: always
     volumes:

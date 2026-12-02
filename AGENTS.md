@@ -13,10 +13,10 @@ Discord bot where a group sets a shared workout goal, records daily exercise amo
 - Docker: `docker compose up -d --build` (`docker-compose.yml` mounts `./workout_data.json:/app/workout_data.json`, `restart: always`). Logs: `docker compose logs -f`.
 
 ## Version
-- No version is stored anywhere yet. When making a change, add a single `__version__`-style constant (or Git tag) only if Jason asks; otherwise note the intended semver bump (patch fix / minor feature) in the commit message.
+- Source of truth: `__version__` in `bot.py` (currently `1.0.0`). Bump patch for fixes, minor for features on every change. If you add a version display, show plain `vX.Y.Z` only.
 
 ## Release flow
-**No GitHub Actions workflow and no GHCR image.** Deploy = on the Docker host: `git pull`, then `docker compose up -d --build`. Pushing to `main` publishes nothing.
+Push to `main` (or a `v*` tag) -> GitHub Actions `.github/workflows/docker-publish.yml` builds amd64+arm64 and pushes `ghcr.io/moviemakr1620/fitbot` tags `latest`, the semantic version, and a short SHA (plus semver on git tags) -> Portainer/Dockhand pulls `:latest`. `docker-compose.yml` sets that image and keeps `build:` as a local fallback (`docker compose up -d --build`). Verify with `gh run list --limit 3` / `gh run watch`. New GHCR packages default to private; make the package public or log in to ghcr.io in Portainer. This is a bot (no published port).
 
 ## Rules specific to this repo
 - **Backward compatibility with `workout_data.json` is critical:** it holds live goals, participants and progress. Never change its structure in a way that breaks existing files; add new keys with defaults when loading, and keep old keys readable. Never delete or overwrite the file in tests - use a copy.
